@@ -1,8 +1,4 @@
-import {
-  BreakingNewsFactory,
-  SportsNewsFactory,
-  TechNewsFactory,
-} from "./factories";
+import { DefaultNewsFactory } from "./factories";
 import {
   NewsPublisher,
   UserSubscriber,
@@ -21,23 +17,24 @@ function main() {
   console.log("\n");
 
   console.log("┌─── PART 1: ABSTRACT FACTORY PATTERN ────────────────────┐");
-  console.log("│ Creating different types of news using factories         │\n");
+  console.log("│ Creating different types of news using abstract factory  │\n");
 
-  const breakingNewsFactory = new BreakingNewsFactory();
-  const sportsNewsFactory = new SportsNewsFactory("Football");
-  const techNewsFactory = new TechNewsFactory("Artificial Intelligence");
+  const newsFactory = new DefaultNewsFactory(
+    "Football",
+    "Artificial Intelligence"
+  );
 
-  const breakingNews = breakingNewsFactory.createNews(
+  const breakingNews = newsFactory.createBreakingNews(
     "Major Discovery",
     "Scientists announce breakthrough in quantum computing research"
   );
 
-  const sportsNews = sportsNewsFactory.createNews(
+  const sportsNews = newsFactory.createSportsNews(
     "Championship Final",
     "Team A wins the championship in a thrilling match against Team B"
   );
 
-  const techNews = techNewsFactory.createNews(
+  const techNews = newsFactory.createTechNews(
     "AI Revolution",
     "New AI model achieves unprecedented performance in language tasks"
   );
@@ -73,8 +70,9 @@ function main() {
 
   const rssEvent = {
     title: "Breaking News from Reuters",
-    description: "Global markets show strong recovery after policy announcement",
-    pubDate: new Date(Date.now() - 30 * 60 * 1000).toISOString(), // 30 minutes ago
+    description:
+      "Global markets show strong recovery after policy announcement",
+    pubDate: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
     category: "Finance",
   };
 
@@ -84,8 +82,9 @@ function main() {
 
   const apiEvent = {
     headline: "New Smartphone Released",
-    body: "Company unveils latest flagship smartphone with advanced features",
-    timestamp: Date.now() - 5 * 60 * 1000, // 5 minutes ago
+    body:
+      "Company unveils latest flagship smartphone with advanced features",
+    timestamp: Date.now() - 5 * 60 * 1000,
     priority: "high" as const,
   };
 

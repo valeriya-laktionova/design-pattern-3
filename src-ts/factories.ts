@@ -1,56 +1,37 @@
 import { News, BreakingNews, SportsNews, TechNews } from "./news";
 
 export abstract class NewsFactory {
-  abstract createNews(title: string, content: string): News;
+  abstract createBreakingNews(title: string, content: string): News;
+  abstract createSportsNews(title: string, content: string): News;
+  abstract createTechNews(title: string, content: string): News;
 
-  getNewsType(): string {
-    return "Unknown";
+  getFactoryType(): string {
+    return "Abstract News Factory";
   }
 }
 
-export class BreakingNewsFactory extends NewsFactory {
-  createNews(title: string, content: string): News {
-    console.log(`📰 Factory: Creating Breaking News...`);
+export class DefaultNewsFactory extends NewsFactory {
+  private sport: string;
+  private techCategory: string;
+
+  constructor(sport: string, techCategory: string) {
+    super();
+    this.sport = sport;
+    this.techCategory = techCategory;
+  }
+
+  createBreakingNews(title: string, content: string): News {
+    console.log("📰 AbstractFactory: Creating Breaking News");
     return new BreakingNews(title, content);
   }
 
-  getNewsType(): string {
-    return "Breaking News Factory";
-  }
-}
-
-export class SportsNewsFactory extends NewsFactory {
-  private sport: string;
-
-  constructor(sport: string) {
-    super();
-    this.sport = sport;
-  }
-
-  createNews(title: string, content: string): News {
-    console.log(`⚽ Factory: Creating Sports News (${this.sport})...`);
+  createSportsNews(title: string, content: string): News {
+    console.log(`⚽ AbstractFactory: Creating Sports News (${this.sport})`);
     return new SportsNews(title, content, this.sport);
   }
 
-  getNewsType(): string {
-    return "Sports News Factory";
-  }
-}
-
-export class TechNewsFactory extends NewsFactory {
-  private category: string;
-
-  constructor(category: string) {
-    super();
-    this.category = category;
-  }
-
-  createNews(title: string, content: string): News {
-    console.log(`💻 Factory: Creating Tech News (${this.category})...`);
-    return new TechNews(title, content, this.category);
-  }
-
-  getNewsType(): string {
-    return "Tech News Factory";
+  createTechNews(title: string, content: string): News {
+    console.log(`💻 AbstractFactory: Creating Tech News (${this.techCategory})`);
+    return new TechNews(title, content, this.techCategory);
   }
 }
