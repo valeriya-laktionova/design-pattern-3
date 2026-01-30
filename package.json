@@ -1,0 +1,27 @@
+{
+  "name": "news-management-system",
+  "version": "1.0.0",
+  "description": "News Management System with Design Patterns (Abstract Factory, Adapter, Observer)",
+  "main": "src-ts/index.ts",
+  "scripts": {
+    "start": "ts-node src-ts/index.ts",
+    "build": "tsc",
+    "run": "node dist/index.js",
+    "dev": "ts-node-dev --respawn src-ts/index.ts"
+  },
+  "keywords": [
+    "design-patterns",
+    "abstract-factory",
+    "adapter",
+    "observer",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "@types/node": "^20.10.6"
+  }
+}
